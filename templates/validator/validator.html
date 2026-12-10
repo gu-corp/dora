@@ -169,8 +169,9 @@
         {{ if .ShowWithdrawAddress }}
         <div class="row border-bottom p-2 mx-0">
           <div class="col-md-2"><span data-bs-toggle="tooltip" data-bs-placement="top" title="Represents the current withdrawal credentials for this validator">W/Address:</span></div>
-          <div class="col-md-10">
-            {{ ethAddressLink .WithdrawAddress }}
+          <div class="col-md-10 text-monospace text-break">
+            {{ formatEthAddressFullLink .WithdrawAddress }}
+            <i class="fa fa-copy text-muted p-1" role="button" data-bs-toggle="tooltip" title="Copy to clipboard" data-clipboard-text="{{ formatEthAddressFull .WithdrawAddress }}"></i>
           </div>
         </div>
         {{ end }}
